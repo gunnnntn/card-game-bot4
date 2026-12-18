@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Ledger — a card duel with the Auditor</title>
+<meta name="description" content="Ember Ledger: a two-lane card duel. Play up to two cards a turn, pierce shields, echo lanes, banish threats — and out-read the Auditor, who explains every play.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="fighter" id="aiInfo"></div>
+    <div id="aiHand" aria-label="Auditor hand, face down"></div>
+    <div id="topRight">
+      <div id="roundBadge">ROUND 1</div>
+      <button id="muteBtn" title="Mute (M)">SOUND ON</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <div class="lane" id="lane0">
+      <div class="laneTag">LEFT LANE · Q</div>
+      <div class="slot enemy" data-side="ai" data-lane="0"></div>
+      <div class="vsMark">⚔</div>
+      <div class="slot mine" data-side="me" data-lane="0"></div>
+    </div>
+    <div id="ledgerSpine">
+      <div class="spineTitle">EMBER<br>LEDGER</div>
+      <div id="scoreBox"></div>
+      <div class="spineHint">Empty lane?<br>Damage hits<br>the hero.</div>
+    </div>
+    <div class="lane" id="lane1">
+      <div class="laneTag">RIGHT LANE · W</div>
+      <div class="slot enemy" data-side="ai" data-lane="1"></div>
+      <div class="vsMark">⚔</div>
+      <div class="slot mine" data-side="me" data-lane="1"></div>
+    </div>
+  </main>
+
+  <section id="midbar">
+    <div class="fighter" id="meInfo"></div>
+    <div id="logLine" role="status">The Auditor opens the ledger…</div>
+    <div id="energyBox"></div>
+    <button id="endBtn">END TURN ⏎</button>
+  </section>
+
+  <section id="handWrap">
+    <div id="handHint">Click a card, then a glowing lane — or keys 1–5, then Q / W. Max 2 cards a turn.</div>
+    <div id="hand"></div>
+  </section>
+
+  <div id="overlay"></div>
+  <div id="fx"></div>
+</div>
+<script src="src/cards.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/board.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
